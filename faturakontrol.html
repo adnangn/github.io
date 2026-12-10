@@ -998,6 +998,11 @@
                 </div>
             </details>
         </div>
+        <div class="audit-section">
+            <div class="audit-title">4. BAKANLIK GÖRÜNÜMÜ (cbc:Name)</div>
+            <div id="audit-ministry-result" class="audit-math-result">XML bekleniyor...</div>
+            <div id="audit-ministry-details" class="details-box">XML bekleniyor...</div>
+        </div>
     </div>
 </div>
 
@@ -1327,6 +1332,43 @@
         };
     }
 
+    function extractMinistryNameAudit(xmlDoc) {
+        const invoiceNode = getFirstElementByLocalName(xmlDoc, 'Invoice') || xmlDoc.documentElement || xmlDoc;
+        const lineNodes = getDirectElementsByLocalName(invoiceNode, 'InvoiceLine');
+
+        return lineNodes.map((lineNode, index) => {
+            const itemNode = getDirectElementByLocalName(lineNode, 'Item');
+            const nameNode = itemNode ? getDirectElementByLocalName(itemNode, 'Name') : null;
+            const descriptionNode = itemNode ? getDirectElementByLocalName(itemNode, 'Description') : null;
+            const modelNameNode = itemNode ? getDirectElementByLocalName(itemNode, 'ModelName') : null;
+            const sellerIdWrapper = itemNode ? getDirectElementByLocalName(itemNode, 'SellersItemIdentification') : null;
+            const sellerItemIdNode = sellerIdWrapper ? getDirectElementByLocalName(sellerIdWrapper, 'ID') : null;
+            const lineIdNode = getDirectElementByLocalName(lineNode, 'ID');
+
+            const rawName = nameNode ? nameNode.textContent.trim() : '';
+            const description = descriptionNode ? descriptionNode.textContent.trim() : '';
+            const modelName = modelNameNode ? modelNameNode.textContent.trim() : '';
+            const itemCode = sellerItemIdNode ? sellerItemIdNode.textContent.trim() : '';
+            const descriptionDiffers = Boolean(description) && rawName !== description;
+            const modelDiffers = Boolean(modelName) && rawName !== modelName;
+            const ministryMismatch = Boolean(rawName && itemCode && rawName === itemCode && (descriptionDiffers || modelDiffers));
+            const ministryActualName = descriptionDiffers
+                ? description
+                : (modelDiffers ? modelName : (description || modelName || ''));
+
+            return {
+                index: index + 1,
+                lineId: lineIdNode ? lineIdNode.textContent.trim() : String(index + 1),
+                rawName,
+                description,
+                modelName,
+                itemCode,
+                ministryMismatch,
+                ministryActualName
+            };
+        });
+    }
+
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
     const xmlInput = document.getElementById('xmlInput');
@@ -1584,6 +1626,39 @@
                         const traceText = entry.productTraceIds.length ? ` | ProductTraceID: ${entry.productTraceIds.join(', ')}` : '';
                         return `${scopeText} | TaxableAmount: ${taxableText} | TaxAmount: ${taxText} | Percent: ${entry.percent || 'YOK'}${serialText}${traceText}`;
                     })
+                ].join('<br>');
+            }
+
+            const ministryAudit = extractMinistryNameAudit(xmlDoc);
+            const ministryResult = document.getElementById("audit-ministry-result");
+            const ministryDetails = document.getElementById("audit-ministry-details");
+            const ministryNamedLines = ministryAudit.filter(line => line.rawName);
+
+            if (ministryAudit.length === 0) {
+                ministryResult.innerHTML = `<div class="alert-box">UYARI<br>XML içinde <b>InvoiceLine</b> bulunamadı.</div>`;
+                ministryDetails.innerHTML = `Bakanlık görünümü kontrolü yapılamadı.`;
+            } else if (ministryNamedLines.length === 0) {
+                ministryResult.innerHTML = `<div class="alert-box">UYARI<br>Fatura kalemlerinde <b>cbc:Name</b> değeri bulunamadı.</div>`;
+                ministryDetails.innerHTML = `${ministryAudit.length} kalem tarandı; cbc:Name alanı boş.`;
+            } else {
+                const ministryMismatchLines = ministryNamedLines.filter(line => line.ministryMismatch);
+
+                if (ministryMismatchLines.length > 0) {
+                    ministryResult.innerHTML = `<div class="alert-box">UYARI<br><b>${ministryMismatchLines.length} kalemde</b> cbc:Name stok kodu olarak girilmiş; açıklama/model farklı. Bakanlık (E-TUYS) ekranında bu ad görünür.</div>`;
+                } else {
+                    ministryResult.innerHTML = `<div class="success-box">✔ BAKANLIK GÖRÜNÜMÜ UYUMLU<br><b>${ministryNamedLines.length} kalemde</b> cbc:Name değeri açıklama/model ile uyumlu.</div>`;
+                }
+
+                ministryDetails.innerHTML = [
+                    ...ministryNamedLines.map(line => {
+                        const actual = line.ministryActualName || line.description || line.modelName || '';
+                        const status = line.ministryMismatch
+                            ? '<span style="color:#b91c1c;font-weight:700;">UYUŞMUYOR</span>'
+                            : '<span style="color:#047857;font-weight:700;">UYUMLU</span>';
+                        return `Kalem #${line.index}${line.lineId ? ` (ID: ${escapeHtml(line.lineId)})` : ''} | cbc:Name: <b>${escapeHtml(line.rawName)}</b> | Açıklama/Model: ${actual ? escapeHtml(actual) : '—'} | ${status}`;
+                    }),
+                    '',
+                    'Not: Bakanlık (E-TUYS) kayıtlarında mal/hizmet adı cbc:Name alanındaki değerle görünür. cbc:Name stok kodu ise fatura açıklamasındaki gerçek ürün adı Bakanlık ekranında görünmez.'
                 ].join('<br>');
             }
 
