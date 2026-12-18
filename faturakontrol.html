@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>HD GİB Fatura & YTB Denetim Paneli</title>
-    <style>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=dp1-6ZKFT2Gm0s76eKaoIS3A8fBpEN_kqaWALpR1PuAyNoCZBEsTjT4inW_S8rOvs4abiZ9sROttZAjKV6SQBI2DwIbo1Ao-JeGUOLzJwRo7O0TJWgTpOkZk8Z9_SGUz8v52pWsFT22Ez8Y3HOb_UUOP6z72Lb3efgJHMwaK9D02oTtKB3TA9YMNfJjbvINp0dhGMZlzqXrpmzJuHw7cJ-SQA81tJ3LpA7A1ZlNvs8xUoBugHHJgOFjxNYpt1r8S1Ia4DoV7v6nhrn7GkJ0FBmvL0vr4ygmPaBKf9BkkgL3beDFCfeghkCTGxi7dq2fDPFU-cJ9ExpMUawDGLVCB1Q" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMU16VmtZbUk0T0dVd1lqUXhNMlJsTURBd05qWXlaVFpsWm1ObE1tUTVOakEzWm1RNU5tUXlOak16WWpVeE1qY1NDeElIRUxuVGpPbnZCeGdCJmZpbGVuYW1lPWZhdHVyYWtvbnRyb2xfZHV6ZWx0aWxtaXMuaHRtbCZvcGk9MTAzMTM1MDUw"/><style>
         body { 
             font-family: 'Inter', 'Segoe UI', sans-serif; 
             margin: 0; 
@@ -923,6 +923,204 @@
                 border-radius: 22px;
             }
         }
+    
+        .ubl-fallback-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            border-radius: 10px;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+        .ubl-fallback-banner strong { color: #78350f; }
+
+        .ubl-doc {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #111827;
+            font-size: 11.5px;
+            line-height: 1.45;
+        }
+        .ubl-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            border-bottom: 2px solid #111827;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+        .ubl-supplier-box {
+            flex: 1.25;
+            border-top: 2px solid #111827;
+            padding-top: 8px;
+        }
+        .ubl-center-badge {
+            flex: 0.7;
+            text-align: center;
+            padding: 8px 6px;
+        }
+        .ubl-center-badge .gib-title {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #0f172a;
+            border: 2px solid #0f172a;
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+        .ubl-center-badge .gib-sub {
+            font-size: 10.5px;
+            color: #475569;
+            font-weight: 600;
+        }
+        .ubl-meta-box {
+            flex: 1.15;
+        }
+        .ubl-party-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #475569;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .ubl-party-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        .ubl-customer-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            background: #f8fafc;
+        }
+        .ubl-meta-table,
+        .ubl-lines-table,
+        .ubl-totals-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .ubl-meta-table td {
+            border: 1px solid #cbd5e1;
+            padding: 4px 7px;
+            font-size: 11px;
+        }
+        .ubl-meta-table td:first-child {
+            font-weight: 700;
+            background: #f1f5f9;
+            width: 42%;
+            color: #1e293b;
+        }
+        .ubl-ettn {
+            font-family: Consolas, monospace;
+            font-size: 11px;
+            margin-bottom: 12px;
+            padding: 6px 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+        .ubl-lines-table {
+            margin-bottom: 14px;
+        }
+        .ubl-lines-table th {
+            background: #1e293b;
+            color: #ffffff;
+            border: 1px solid #1e293b;
+            padding: 6px 6px;
+            font-size: 10.5px;
+            text-align: left;
+        }
+        .ubl-lines-table td {
+            border: 1px solid #cbd5e1;
+            padding: 6px 6px;
+            vertical-align: top;
+            font-size: 11px;
+        }
+        .ubl-lines-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+        .ubl-num {
+            text-align: right !important;
+            white-space: nowrap !important;
+        }
+        .ubl-subtext {
+            display: block;
+            font-size: 10px;
+            color: #475569;
+            margin-top: 2px;
+        }
+        .ubl-bottom-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-top: 10px;
+        }
+        .ubl-notes-col {
+            flex: 1.25;
+        }
+        .ubl-totals-col {
+            flex: 0.95;
+        }
+        .ubl-totals-table td {
+            border: 1px solid #cbd5e1;
+            padding: 5px 8px;
+            font-size: 11px;
+        }
+        .ubl-totals-table td:first-child {
+            font-weight: 700;
+            background: #f1f5f9;
+        }
+        .ubl-totals-table tr.ubl-grand-total td {
+            background: #e2e8f0;
+            font-weight: 800;
+            font-size: 12px;
+            color: #0f172a;
+        }
+        .ubl-notes-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 12px;
+            background: #ffffff;
+        }
+        .ubl-notes-box h4 {
+            margin: 0 0 6px 0;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #334155;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 4px;
+        }
+        .ubl-note-item {
+            margin-bottom: 4px;
+            word-break: break-word;
+        }
+        .ubl-exemption-box {
+            margin-top: 10px;
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 11px;
+            color: #1e3a8a;
+        }
+        @media print {
+            .no-print, .ubl-fallback-banner { display: none !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -1403,6 +1601,369 @@
         reader.readAsText(file);
     }
 
+
+    function createTrPattern(word) {
+        const cleanWord = word.replace(/[\s\-\/]/g, '');
+        let pattern = '';
+        for (let i = 0; i < cleanWord.length; i++) {
+            const char = cleanWord[i].toUpperCase();
+            if (i > 0) pattern += '[\\s\\-\\/]*';
+
+            if (char === 'I' || char === 'İ') pattern += '[iİıI]';
+            else if (char === 'S' || char === 'Ş') pattern += '[sSşŞ]';
+            else if (char === 'C' || char === 'Ç') pattern += '[cCçÇ]';
+            else if (char === 'G' || char === 'Ğ') pattern += '[gGğĞ]';
+            else if (char === 'O' || char === 'Ö') pattern += '[oOöÖ]';
+            else if (char === 'U' || char === 'Ü') pattern += '[uUüÜ]';
+            else pattern += escapeRegExp(char);
+        }
+        return pattern;
+    }
+
+    function highlightKeywordsInContainer(containerEl, keywords) {
+        if (!containerEl || !keywords || keywords.length === 0) return;
+
+        const uniquePatterns = [...new Set(keywords)]
+            .sort((a, b) => b.length - a.length)
+            .map(createTrPattern)
+            .filter(Boolean);
+
+        if (uniquePatterns.length === 0) return;
+        const combinedRegex = new RegExp(`(${uniquePatterns.join('|')})`, 'gi');
+
+        const walker = document.createTreeWalker(
+            containerEl,
+            NodeFilter.SHOW_TEXT,
+            {
+                acceptNode(node) {
+                    const parent = node.parentNode;
+                    if (!parent) return NodeFilter.FILTER_REJECT;
+                    const tag = parent.nodeName.toUpperCase();
+                    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') {
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                    if (parent.classList && (parent.classList.contains('pulse-effect') || parent.closest('.ubl-fallback-banner'))) {
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                    return node.nodeValue && node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                }
+            }
+        );
+
+        const textNodes = [];
+        let currentNode;
+        while ((currentNode = walker.nextNode())) {
+            textNodes.push(currentNode);
+        }
+
+        textNodes.forEach(textNode => {
+            const text = textNode.nodeValue;
+            combinedRegex.lastIndex = 0;
+            if (!combinedRegex.test(text)) return;
+
+            combinedRegex.lastIndex = 0;
+            const fragment = document.createDocumentFragment();
+            let lastIndex = 0;
+            let match;
+
+            while ((match = combinedRegex.exec(text)) !== null) {
+                if (match.index > lastIndex) {
+                    fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+                }
+                const span = document.createElement('span');
+                span.className = 'pulse-effect';
+                span.textContent = match[0];
+                fragment.appendChild(span);
+                lastIndex = match.index + match[0].length;
+                if (match[0].length === 0) break;
+            }
+
+            if (lastIndex < text.length) {
+                fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+            }
+            if (textNode.parentNode) {
+                textNode.parentNode.replaceChild(fragment, textNode);
+            }
+        });
+    }
+
+    function findXsltBinaryNode(xmlDoc) {
+        const binaryNodes = collectElementsByLocalName(xmlDoc, 'EmbeddedDocumentBinaryObject');
+        if (binaryNodes.length === 0) return null;
+
+        const preferred = binaryNodes.find(node => {
+            const fileName = (node.getAttribute('filename') || '').toLowerCase();
+            const mime = (node.getAttribute('mimeCode') || '').toLowerCase();
+            return fileName.endsWith('.xslt') || fileName.endsWith('.xsl') || mime.includes('xslt') || mime.includes('xml');
+        });
+        return preferred || binaryNodes[0];
+    }
+
+    function extractPartyInfo(partyContainer) {
+        if (!partyContainer) return null;
+        const party = getDirectElementByLocalName(partyContainer, 'Party') || partyContainer;
+        const partyNameNode = getDirectElementByLocalName(party, 'PartyName');
+        let name = partyNameNode ? getXmlValue(partyNameNode, 'Name') : '';
+
+        if (!name) {
+            const person = getDirectElementByLocalName(party, 'Person');
+            if (person) {
+                name = [getXmlValue(person, 'FirstName'), getXmlValue(person, 'FamilyName')].filter(Boolean).join(' ');
+            }
+        }
+
+        const ids = getDirectElementsByLocalName(party, 'PartyIdentification').map(idWrap => {
+            const idNode = getDirectElementByLocalName(idWrap, 'ID');
+            if (!idNode) return null;
+            return {
+                scheme: idNode.getAttribute('schemeID') || 'NO',
+                value: idNode.textContent.trim()
+            };
+        }).filter(item => item && item.value);
+
+        const addrNode = getDirectElementByLocalName(party, 'PostalAddress');
+        const addressParts = addrNode ? [
+            getXmlValue(addrNode, 'Room'),
+            getXmlValue(addrNode, 'StreetName'),
+            getXmlValue(addrNode, 'BuildingName'),
+            getXmlValue(addrNode, 'BuildingNumber'),
+            getXmlValue(addrNode, 'CitySubdivisionName'),
+            getXmlValue(addrNode, 'CityName'),
+            getXmlValue(addrNode, 'PostalZone'),
+            getDirectElementByLocalName(addrNode, 'Country') ? getXmlValue(getDirectElementByLocalName(addrNode, 'Country'), 'Name') : ''
+        ].filter(Boolean) : [];
+
+        const taxSchemeWrap = getDirectElementByLocalName(party, 'PartyTaxScheme');
+        const taxOffice = taxSchemeWrap ? getXmlValue(taxSchemeWrap, 'Name') : '';
+        const contactNode = getDirectElementByLocalName(party, 'Contact');
+        const phone = contactNode ? getXmlValue(contactNode, 'Telephone') : '';
+        const email = contactNode ? getXmlValue(contactNode, 'ElectronicMail') : '';
+        const web = getXmlValue(party, 'WebsiteURI');
+
+        return { name, ids, address: addressParts.join(' '), taxOffice, phone, email, web };
+    }
+
+    function renderPartyBlockHtml(party, label) {
+        if (!party) return `<div class="ubl-party-title">${escapeHtml(label)}</div><div>Bilgi bulunamadı</div>`;
+        const idLines = party.ids.map(item => `<div><b>${escapeHtml(item.scheme)}:</b> ${escapeHtml(item.value)}</div>`).join('');
+        return `
+            <div class="ubl-party-title">${escapeHtml(label)}</div>
+            <div class="ubl-party-name">${escapeHtml(party.name || '—')}</div>
+            ${party.address ? `<div>${escapeHtml(party.address)}</div>` : ''}
+            ${party.taxOffice ? `<div><b>Vergi Dairesi:</b> ${escapeHtml(party.taxOffice)}</div>` : ''}
+            ${idLines}
+            ${party.phone ? `<div><b>Tel:</b> ${escapeHtml(party.phone)}</div>` : ''}
+            ${party.email ? `<div><b>E-Posta:</b> ${escapeHtml(party.email)}</div>` : ''}
+            ${party.web ? `<div><b>Web:</b> ${escapeHtml(party.web)}</div>` : ''}
+        `;
+    }
+
+    function renderFallbackUblInvoice(xmlDoc, reasonText) {
+        const invoiceNode = getFirstElementByLocalName(xmlDoc, 'Invoice') || xmlDoc.documentElement || xmlDoc;
+        const currency = getXmlValue(invoiceNode, 'DocumentCurrencyCode') || 'TRY';
+        const invoiceId = getXmlValue(invoiceNode, 'ID') || '—';
+        const uuid = getXmlValue(invoiceNode, 'UUID') || '—';
+        const issueDate = getXmlValue(invoiceNode, 'IssueDate') || '—';
+        const issueTime = getXmlValue(invoiceNode, 'IssueTime') || '';
+        const profileId = getXmlValue(invoiceNode, 'ProfileID') || '—';
+        const invoiceType = getXmlValue(invoiceNode, 'InvoiceTypeCode') || '—';
+        const customizationId = getXmlValue(invoiceNode, 'CustomizationID') || '';
+
+        const supplier = extractPartyInfo(getDirectElementByLocalName(invoiceNode, 'AccountingSupplierParty'));
+        const customer = extractPartyInfo(getDirectElementByLocalName(invoiceNode, 'AccountingCustomerParty'));
+
+        const orderRefNode = getDirectElementByLocalName(invoiceNode, 'OrderReference');
+        const orderRefId = orderRefNode ? getXmlValue(orderRefNode, 'ID') : '';
+        const despatchRefs = getDirectElementsByLocalName(invoiceNode, 'DespatchDocumentReference').map(ref => {
+            const id = getXmlValue(ref, 'ID');
+            const dt = getXmlValue(ref, 'IssueDate');
+            return [id, dt].filter(Boolean).join(' / ');
+        }).filter(Boolean);
+
+        const lineNodes = getDirectElementsByLocalName(invoiceNode, 'InvoiceLine');
+        const lineRowsHtml = lineNodes.map((lineNode, idx) => {
+            const lineId = getXmlValue(lineNode, 'ID') || String(idx + 1);
+            const qtyNode = getDirectElementByLocalName(lineNode, 'InvoicedQuantity');
+            const qtyVal = qtyNode ? parseXmlNumber(qtyNode.textContent) : 0;
+            const unitCode = qtyNode ? (qtyNode.getAttribute('unitCode') || '') : '';
+            const lineExtNode = getDirectElementByLocalName(lineNode, 'LineExtensionAmount');
+            const lineExtVal = lineExtNode ? parseXmlNumber(lineExtNode.textContent) : 0;
+            const lineCurr = (lineExtNode && lineExtNode.getAttribute('currencyID')) || currency;
+
+            const itemNode = getDirectElementByLocalName(lineNode, 'Item');
+            const itemName = itemNode ? getXmlValue(itemNode, 'Name') : '';
+            const itemDesc = itemNode ? getXmlValue(itemNode, 'Description') : '';
+            const modelName = itemNode ? getXmlValue(itemNode, 'ModelName') : '';
+            const sellerIdNode = itemNode ? getDirectElementByLocalName(itemNode, 'SellersItemIdentification') : null;
+            const sellerCode = sellerIdNode ? getXmlValue(sellerIdNode, 'ID') : '';
+            const serialIds = itemNode
+                ? collectElementsByLocalName(itemNode, 'SerialID').map(n => n.textContent.trim()).filter(Boolean)
+                : [];
+
+            const priceNode = getDirectElementByLocalName(lineNode, 'Price');
+            const priceAmtNode = priceNode ? getDirectElementByLocalName(priceNode, 'PriceAmount') : null;
+            const priceVal = priceAmtNode ? parseXmlNumber(priceAmtNode.textContent) : 0;
+
+            const lineTaxTotal = getDirectElementByLocalName(lineNode, 'TaxTotal');
+            const lineTaxAmtNode = lineTaxTotal ? getDirectElementByLocalName(lineTaxTotal, 'TaxAmount') : null;
+            const lineTaxAmtVal = lineTaxAmtNode ? parseXmlNumber(lineTaxAmtNode.textContent) : 0;
+            const lineTaxSub = lineTaxTotal ? getDirectElementByLocalName(lineTaxTotal, 'TaxSubtotal') : null;
+            const lineTaxPercent = lineTaxSub ? getXmlValue(lineTaxSub, 'Percent') : '';
+
+            const subDetails = [];
+            if (itemDesc && itemDesc !== itemName) subDetails.push(`Açıklama: ${itemDesc}`);
+            if (modelName && modelName !== itemName && modelName !== itemDesc) subDetails.push(`Model: ${modelName}`);
+            if (sellerCode && sellerCode !== itemName) subDetails.push(`Stok Kodu: ${sellerCode}`);
+            if (serialIds.length > 0) subDetails.push(`Seri No: ${serialIds.join(', ')}`);
+
+            return `
+                <tr>
+                    <td>${escapeHtml(lineId)}</td>
+                    <td>
+                        <strong>${escapeHtml(itemName || '—')}</strong>
+                        ${subDetails.map(d => `<span class="ubl-subtext">${escapeHtml(d)}</span>`).join('')}
+                    </td>
+                    <td class="ubl-num">${formatXmlNumber(qtyVal)} ${escapeHtml(unitCode)}</td>
+                    <td class="ubl-num">${formatXmlNumber(priceVal)} ${escapeHtml(lineCurr)}</td>
+                    <td class="ubl-num">${lineTaxPercent ? '%' + escapeHtml(lineTaxPercent) : '—'}</td>
+                    <td class="ubl-num">${formatXmlNumber(lineTaxAmtVal)} ${escapeHtml(lineCurr)}</td>
+                    <td class="ubl-num"><strong>${formatXmlNumber(lineExtVal)} ${escapeHtml(lineCurr)}</strong></td>
+                </tr>
+            `;
+        }).join('');
+
+        const monetaryNode = getDirectElementByLocalName(invoiceNode, 'LegalMonetaryTotal');
+        const lineExtTotal = monetaryNode ? parseXmlNumber(getXmlValue(monetaryNode, 'LineExtensionAmount')) : 0;
+        const allowanceTotal = monetaryNode ? parseXmlNumber(getXmlValue(monetaryNode, 'AllowanceTotalAmount')) : 0;
+        const taxInclusiveTotal = monetaryNode ? parseXmlNumber(getXmlValue(monetaryNode, 'TaxInclusiveAmount')) : 0;
+        const payableTotal = monetaryNode ? parseXmlNumber(getXmlValue(monetaryNode, 'PayableAmount')) : 0;
+
+        const headerTaxTotals = getDirectElementsByLocalName(invoiceNode, 'TaxTotal');
+        const taxRows = [];
+        const exemptionNotes = [];
+
+        headerTaxTotals.forEach(tt => {
+            const subtotals = getDirectElementsByLocalName(tt, 'TaxSubtotal');
+            if (subtotals.length === 0) {
+                const taNode = getDirectElementByLocalName(tt, 'TaxAmount');
+                if (taNode) {
+                    taxRows.push({
+                        label: 'Hesaplanan Vergi',
+                        amount: parseXmlNumber(taNode.textContent),
+                        curr: taNode.getAttribute('currencyID') || currency
+                    });
+                }
+            } else {
+                subtotals.forEach(st => {
+                    const percent = getXmlValue(st, 'Percent');
+                    const taNode = getDirectElementByLocalName(st, 'TaxAmount');
+                    const taxCat = getDirectElementByLocalName(st, 'TaxCategory');
+                    const taxScheme = taxCat ? getDirectElementByLocalName(taxCat, 'TaxScheme') : null;
+                    const schemeName = taxScheme ? getXmlValue(taxScheme, 'Name') : 'KDV';
+                    const exCode = taxCat ? getXmlValue(taxCat, 'TaxExemptionReasonCode') : '';
+                    const exReason = taxCat ? getXmlValue(taxCat, 'TaxExemptionReason') : '';
+
+                    taxRows.push({
+                        label: `Hesaplanan ${schemeName || 'KDV'}${percent !== '' ? ` (%${percent})` : ''}`,
+                        amount: taNode ? parseXmlNumber(taNode.textContent) : 0,
+                        curr: (taNode && taNode.getAttribute('currencyID')) || currency
+                    });
+
+                    if (exCode || exReason) {
+                        exemptionNotes.push(`${exCode ? `[${exCode}] ` : ''}${exReason}`);
+                    }
+                });
+            }
+        });
+
+        const directNotes = getDirectElementsByLocalName(invoiceNode, 'Note')
+            .map(n => n.textContent.trim())
+            .filter(Boolean);
+
+        return `
+            <div class="ubl-fallback-banner no-print">
+                <div>
+                    <strong>Yerleşik GİB UBL-TR Görünümü Aktif:</strong>
+                    ${escapeHtml(reasonText || .')}
+                    Yazdır/PDF çıktısında bu uyarı gizlenir.
+                </div>
+            </div>
+            <div class="ubl-doc">
+                <div class="ubl-header-row">
+                    <div class="ubl-supplier-box">
+                        ${renderPartyBlockHtml(supplier, 'SATICI / DÜZENLEYEN')}
+                    </div>
+                    <div class="ubl-center-badge">
+                        <div class="gib-title">e-FATURA</div>
+                        <div class="gib-sub">${escapeHtml(profileId)}</div>
+                        ${customizationId ? `<div class="gib-sub">${escapeHtml(customizationId)}</div>` : ''}
+                    </div>
+                    <div class="ubl-meta-box">
+                        <table class="ubl-meta-table">
+                            <tr><td>Fatura No</td><td><strong>${escapeHtml(invoiceId)}</strong></td></tr>
+                            <tr><td>Fatura Tarihi</td><td>${escapeHtml(issueDate)}${issueTime ? ' ' + escapeHtml(issueTime) : ''}</td></tr>
+                            <tr><td>Senaryo</td><td>${escapeHtml(profileId)}</td></tr>
+                            <tr><td>Fatura Tipi</td><td>${escapeHtml(invoiceType)}</td></tr>
+                            <tr><td>Para Birimi</td><td>${escapeHtml(currency)}</td></tr>
+                            ${orderRefId ? `<tr><td>Sipariş No</td><td>${escapeHtml(orderRefId)}</td></tr>` : ''}
+                            ${despatchRefs.length ? `<tr><td>İrsaliye</td><td>${escapeHtml(despatchRefs.join(', '))}</td></tr>` : ''}
+                        </table>
+                    </div>
+                </div>
+
+                <div class="ubl-ettn"><strong>ETTN:</strong> ${escapeHtml(uuid)}</div>
+
+                <div class="ubl-customer-box">
+                    ${renderPartyBlockHtml(customer, 'SAYIN / ALICI')}
+                </div>
+
+                <table class="ubl-lines-table">
+                    <thead>
+                        <tr>
+                            <th style="width:36px;">Sıra</th>
+                            <th>Mal / Hizmet</th>
+                            <th class="ubl-num">Miktar</th>
+                            <th class="ubl-num">Birim Fiyat</th>
+                            <th class="ubl-num">KDV Oranı</th>
+                            <th class="ubl-num">KDV Tutarı</th>
+                            <th class="ubl-num">Mal Hizmet Tutarı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${lineRowsHtml || '<tr><td colspan="7" style="text-align:center;">Fatura kalemi bulunamadı.</td></tr>'}
+                    </tbody>
+                </table>
+
+                <div class="ubl-bottom-grid">
+                    <div class="ubl-notes-col">
+                        <div class="ubl-notes-box">
+                            <h4>Fatura Notları</h4>
+                            ${directNotes.length
+                                ? directNotes.map(n => `<div class="ubl-note-item">• ${escapeHtml(n)}</div>`).join('')
+                                : '<div class="ubl-note-item" style="color:#64748b;">Not bulunmuyor.</div>'
+                            }
+                        </div>
+                        ${exemptionNotes.length ? `
+                            <div class="ubl-exemption-box">
+                                <strong>Vergi İstisna Bilgisi:</strong><br>
+                                ${[...new Set(exemptionNotes)].map(e => escapeHtml(e)).join('<br>')}
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="ubl-totals-col">
+                        <table class="ubl-totals-table">
+                            <tr><td>Mal Hizmet Toplam Tutarı</td><td class="ubl-num">${formatXmlNumber(lineExtTotal)} ${escapeHtml(currency)}</td></tr>
+                            ${allowanceTotal > 0 ? `<tr><td>Toplam İskonto</td><td class="ubl-num">${formatXmlNumber(allowanceTotal)} ${escapeHtml(currency)}</td></tr>` : ''}
+                            ${taxRows.map(r => `<tr><td>${escapeHtml(r.label)}</td><td class="ubl-num">${formatXmlNumber(r.amount)} ${escapeHtml(r.curr)}</td></tr>`).join('')}
+                            <tr><td>Vergiler Dahil Toplam Tutar</td><td class="ubl-num">${formatXmlNumber(taxInclusiveTotal)} ${escapeHtml(currency)}</td></tr>
+                            <tr class="ubl-grand-total"><td>Ödenecek Tutar</td><td class="ubl-num">${formatXmlNumber(payableTotal)} ${escapeHtml(currency)}</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
     async function processInvoice() {
         let xmlText = xmlInput.value.trim();
         const container = document.getElementById('invoiceContent');
@@ -1421,30 +1982,49 @@
                 return;
             }
 
-            const xsltNode = getFirstElementByLocalName(xmlDoc, "EmbeddedDocumentBinaryObject");
-            if (xsltNode) {
-                const arr = Uint8Array.from(atob(xsltNode.textContent.trim()), c => c.charCodeAt(0));
-                const utf8Xslt = new TextDecoder("utf-8").decode(arr);
-                const xsltDoc = parser.parseFromString(utf8Xslt, "text/xml");
+            let renderedViaXslt = false;
+            let fallbackReason = "";
 
-                const processor = new XSLTProcessor();
-                processor.importStylesheet(xsltDoc);
-                const resultFragment = processor.transformToFragment(xmlDoc, document);
+            try {
+                const xsltNode = findXsltBinaryNode(xmlDoc);
+                if (!xsltNode) {
+                    fallbackReason = "XML içinde gömülü XSLT şablonu bulunamadı; fatura yerleşik UBL-TR şablonuyla oluşturuldu.";
+                } else if (typeof XSLTProcessor === "undefined") {
+                    fallbackReason = "Tarayıcınızda yerleşik XSLTProcessor desteği kapalı olduğu için fatura yerleşik UBL-TR şablonuyla oluşturuldu.";
+                } else {
+                    const cleanBase64 = xsltNode.textContent.replace(/\s+/g, '');
+                    const arr = Uint8Array.from(atob(cleanBase64), c => c.charCodeAt(0));
+                    const utf8Xslt = new TextDecoder("utf-8").decode(arr).replace(/^\uFEFF/, '');
+                    const xsltDoc = parser.parseFromString(utf8Xslt, "text/xml");
 
-                container.innerHTML = "";
-                container.appendChild(resultFragment);
+                    if (xsltDoc.getElementsByTagName("parsererror").length > 0) {
+                        throw new Error("Gömülü XSLT şablonu geçersiz XML içeriyor.");
+                    }
 
-                let htmlContent = container.innerHTML;
-                [...AUDIT_KEYWORDS, ...REQUIRED_KEYWORDS].forEach(word => {
-                    const regex = createTrRegex(word);
-                    htmlContent = htmlContent.replace(regex, `<span class="pulse-effect">$1</span>`);
-                });
-                container.innerHTML = htmlContent;
+                    const processor = new XSLTProcessor();
+                    processor.importStylesheet(xsltDoc);
+                    const resultFragment = processor.transformToFragment(xmlDoc, document);
 
-                statusText.innerText = "GİB Şablonu Yüklendi (Yazdırmaya Hazır)";
-            } else {
-                container.innerHTML = `<div style="padding:20px; color:red;">Hata: XML içinde XSLT şablonu bulunamadı.</div>`;
+                    if (!resultFragment) {
+                        throw new Error("XSLT dönüştürmesi boş sonuç döndürdü.");
+                    }
+
+                    container.innerHTML = "";
+                    container.appendChild(resultFragment);
+                    renderedViaXslt = true;
+                    statusText.innerText = "GİB Şablonu Yüklendi (Yazdırmaya Hazır)";
+                }
+            } catch (xsltError) {
+                console.warn("XSLT önizleme çalıştırılamadı, yerleşik UBL-TR görünüme geçiliyor:", xsltError);
+                fallbackReason = `Gömülü XSLT şablonu çalıştırılamadı (${xsltError.message}); yerleşik UBL-TR görünümüne geçildi.`;
             }
+
+            if (!renderedViaXslt) {
+                container.innerHTML = renderFallbackUblInvoice(xmlDoc, fallbackReason);
+                statusText.innerText = "Yerleşik UBL-TR Önizleme Yüklendi (Denetim Hazır)";
+            }
+
+            highlightKeywordsInContainer(container, [...AUDIT_KEYWORDS, ...REQUIRED_KEYWORDS]);
 
             // 3. DAHA DERİN TARAMA (Description ve TaxExemptionReason eklendi)
             let fullText = "";
